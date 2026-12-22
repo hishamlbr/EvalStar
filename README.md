@@ -25,6 +25,24 @@ EvalStar turns assessment into a motivating experience:
 
 Stars are a simple, universal symbol: collecting them feels rewarding, and earning 4 out of 5 stars is more motivating than receiving 16 out of 20.
 
+## 📸 Screenshots
+
+| Login | Administrator dashboard |
+|---|---|
+| ![Login page](docs/screenshots/login.jpg) | ![Administrator dashboard](docs/screenshots/admin-dashboard.jpg) |
+
+| Teacher dashboard | Assessment management |
+|---|---|
+| ![Teacher dashboard](docs/screenshots/teacher-dashboard.jpg) | ![Assessment management](docs/screenshots/assessment-management.jpg) |
+
+| Student dashboard | Star reward after an assessment |
+|---|---|
+| ![Student dashboard](docs/screenshots/student-dashboard.jpg) | ![Star reward](docs/screenshots/star-reward.jpg) |
+
+**Class ranking and podium**
+
+![Class ranking and podium](docs/screenshots/class-ranking.jpg)
+
 ## 👥 User roles
 
 ### Administrator
