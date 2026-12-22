@@ -1,0 +1,8 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "cd evalstar-frontend && npm install --legacy-peer-deps",
+  "buildCommand": "cd evalstar-frontend && CI=false npm run build",
+  "outputDirectory": "evalstar-frontend/build",
+  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+}
