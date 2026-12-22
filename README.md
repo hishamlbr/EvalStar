@@ -1,61 +1,110 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# ⭐ EvalStar
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+**A gamified web application for student assessment, based on a star reward system.**
 
-## About Laravel
+EvalStar was developed as a supervised personal project (PPE) at CRMEF during the 2024–2025 academic year, under the supervision of Hassan Razouki. It explores a simple idea: what if assessment gave students immediate, motivating feedback instead of a delayed numerical grade?
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## 🎯 The problem
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+Traditional paper-based assessment has well-known limits:
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- Preparing and marking tests takes teachers a long time.
+- Students wait days for their results, so feedback loses its formative value.
+- Repeated numerical grades can demotivate students, especially in diagnostic assessments that do not count toward their average.
+- Paper copies make it hard to track each student's progress over time.
 
-## Learning Laravel
+## 💡 The solution
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+EvalStar turns assessment into a motivating experience:
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+- Teachers create multiple-choice assessments (**tasks**) and assign them to one or more student groups, with a maximum number of stars and an optional deadline.
+- Students answer the questions and immediately see how many **stars** they earned, with a performance message.
+- A **class ranking** with a podium encourages friendly competition and self-improvement.
+- Dashboards give administrators, teachers and students a clear view of activity and performance.
+- The same platform supports **diagnostic, formative and summative** assessment.
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+Stars are a simple, universal symbol: collecting them feels rewarding, and earning 4 out of 5 stars is more motivating than receiving 16 out of 20.
 
-## Laravel Sponsors
+## 👥 User roles
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+### Administrator
+- Dashboard with key statistics: students, teachers, total and completed assessments, distribution of students by level, top students
+- Management of teachers, students, school levels, groups, subjects and administrators
 
-### Premium Partners
+### Teacher
+- Dashboard with assigned groups, created assessments, student count and average performance in stars
+- Creation, editing and deletion of assessments and their questions
+- Assignment of assessments to groups, with maximum stars and deadlines
+- Consultation of students by group and identification of top performers
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development/)**
-- **[Active Logic](https://activelogic.com)**
+### Student
+- Personal dashboard: completed assessments, total stars earned, class progress
+- List of available and completed assessments
+- Interactive assessment page with immediate star feedback after submission
+- Full class ranking with rank, stars earned, performance percentage and a top-3 podium
 
-## Contributing
+## 🛠️ Tech stack
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+| Layer | Technologies |
+|---|---|
+| Back end | Laravel (PHP), REST API, Laravel Sanctum token authentication |
+| Front end | React, Material UI (MUI), React Router, Axios, Chart.js, Formik & Yup |
+| Database | MySQL |
+| Local environment | XAMPP (Apache, MySQL, PHP) |
+| API testing | Postman |
 
-## Code of Conduct
+## 🏗️ Architecture
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+EvalStar follows a decoupled architecture:
 
-## Security Vulnerabilities
+- The **Laravel back end** exposes a REST API (`routes/api.php`) protected by Sanctum authentication, with an additional middleware check for administrator routes. Each entity has its own controller: `AuthController`, `AdminController`, `TeacherController`, `StudentController`, `LevelController`, `GroupController`, `SubjectController` and `TaskController`.
+- The **React front end** (`evalstar-frontend/`) is a single-page application with dedicated pages for each role, consuming the API.
+- The **MySQL database** models levels, groups, subjects, teachers, students, tasks, questions, answers, student submissions and earned stars, enabling detailed tracking of every answer.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## 🚀 Getting started
 
-## License
+### Prerequisites
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+- PHP and Composer
+- Node.js and npm
+- MySQL (for example through XAMPP)
+
+### Back end
+
+```bash
+git clone https://github.com/hishamlbr/EvalStar.git
+cd EvalStar
+composer install
+cp .env.example .env
+php artisan key:generate
+```
+
+Configure your database connection in the `.env` file, then run:
+
+```bash
+php artisan migrate
+php artisan serve
+```
+
+### Front end
+
+```bash
+cd evalstar-frontend
+npm install
+npm start
+```
+
+## 🔭 Future improvements
+
+- Detailed feedback after each question, turning assessment into a learning tool
+- New question types: multiple-answer questions, short open answers, drag-and-drop activities
+- A learning-resources module (slides, PDF lessons, video capsules) linked to assessments
+- Automatic notifications for students and teachers
+- A longitudinal dashboard showing each student's star progression over time
+
+## 👨‍🏫 Author
+
+**Hicham Labrahmi** — Computer Science Teacher, Master's student in Web Intelligence & Data Science.
+
+- [GitHub](https://github.com/hishamlbr)
+- [LinkedIn](https://www.linkedin.com/in/hicham-labrahmi-5609b1292/)
